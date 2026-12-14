@@ -1,0 +1,56 @@
+[
+  {
+    "recipient_name": "Priya Sharma",
+    "recipient_email": "priya.sharma@example.com",
+    "company": "Acme AI",
+    "role": "Backend Engineering Intern",
+    "job_url": "https://example.com/jobs/acme-backend-intern",
+    "personalization_note": "Your team recently launched an AI workflow automation product.",
+    "candidate_name": "Aarav Patel",
+    "candidate_background": "Python backend services, REST APIs, and workflow automation",
+    "portfolio_url": "https://github.com/example-aarav"
+  },
+  {
+    "recipient_email": "talent@nimbusdata.example.com",
+    "company": "Nimbus Data",
+    "role": "Junior Data Platform Engineer",
+    "job_url": "https://example.com/jobs/nimbus-data-platform",
+    "candidate_name": "Aarav Patel",
+    "candidate_background": "ETL pipelines, SQL data modeling, and automated data validation in Python",
+    "portfolio_url": "https://github.com/example-aarav",
+    "linkedin_url": "https://linkedin.com/in/example-aarav"
+  },
+  {
+    "recipient_name": "Marcus Chen",
+    "recipient_email": "marcus.chen@vervecloud.example.org",
+    "company": "Verve Cloud",
+    "role": "Developer Tools Engineer",
+    "personalization_note": "I enjoyed reading your engineering post on reducing CI build times.",
+    "candidate_name": "Aarav Patel",
+    "candidate_background": "CLI developer tooling, test automation, and Python packaging",
+    "linkedin_url": "https://linkedin.com/in/example-aarav",
+    "resume_url": "https://example.com/resume/aarav-patel.pdf"
+  },
+  {
+    "recipient_name": "Elena Rivera",
+    "recipient_email": "elena.rivera@northstar.example.net",
+    "company": "Northstar Robotics",
+    "role": "Software Engineering Intern",
+    "job_url": "https://example.com/jobs/northstar-software-intern",
+    "personalization_note": "Your team is building tools to make warehouse robotics easier to operate.",
+    "candidate_name": "Aarav Patel",
+    "candidate_background": "Python automation, REST APIs, and test tooling for backend services",
+    "portfolio_url": "https://github.com/example-aarav"
+  },
+  {
+    "recipient_name": "Sam Okafor",
+    "recipient_email": "sam.okafor@brightfield.example.org",
+    "company": "Brightfield Energy",
+    "role": "Junior Platform Engineer",
+    "job_url": "https://example.com/jobs/brightfield-platform",
+    "personalization_note": "I noticed your group is expanding its developer platform for energy analytics.",
+    "candidate_name": "Aarav Patel",
+    "candidate_background": "Python data workflows, SQL, and automated validation for analytics pipelines",
+    "linkedin_url": "https://linkedin.com/in/example-aarav"
+  }
+]

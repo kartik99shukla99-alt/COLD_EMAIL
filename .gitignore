@@ -1,0 +1,22 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+token.json
+*_token.json
+*.token.json
+credentials.json
+secrets/
+data/test_contacts.local.json
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime output
+logs/*.csv

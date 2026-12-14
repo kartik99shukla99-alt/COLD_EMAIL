@@ -1,0 +1,6 @@
+timestamp,recipient_email,company,role,subject,status,error
+2026-12-12T20:40:37+00:00,priya.sharma@example.com,Acme AI,Backend Engineering Intern,Quick note about Backend Engineering Intern at Acme AI,generated,
+2026-12-12T20:40:37+00:00,talent@nimbusdata.example.com,Nimbus Data,Junior Data Platform Engineer,Quick note about Junior Data Platform Engineer at Nimbus Data,generated,
+2026-12-12T20:40:37+00:00,marcus.chen@vervecloud.example.org,Verve Cloud,Developer Tools Engineer,Quick note about Developer Tools Engineer at Verve Cloud,generated,
+2026-12-12T20:40:37+00:00,elena.rivera@northstar.example.net,Northstar Robotics,Software Engineering Intern,Quick note about Software Engineering Intern at Northstar Robotics,generated,
+2026-12-12T20:40:37+00:00,sam.okafor@brightfield.example.org,Brightfield Energy,Junior Platform Engineer,Quick note about Junior Platform Engineer at Brightfield Energy,generated,

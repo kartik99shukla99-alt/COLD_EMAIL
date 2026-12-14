@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Closer — Desktop Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B111E',
+        'on-background': '#F8FAFC',
+        'surface': '#0B111E',
+        'surface-panel': '#121A2B',
+        'surface-card': '#182236',
+        'surface-elevated': '#1E293B',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'primary': '#2DD4BF',
+        'on-primary': '#042F2E',
+        'primary-container': '#134E4A',
+        'on-primary-container': '#99F6E4',
+        'secondary': '#38BDF8',
+        'on-secondary': '#082F49',
+        'secondary-container': '#0C4A6E',
+        'on-secondary-container': '#BAE6FD',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#450A0A',
+        'on-error-container': '#FECACA',
+        'outline': '#64748B',
+        'outline-variant': '#27344E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Red Hat Display"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-80 shrink-0 bg-surface-panel border-r border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Header -->
+        <header class="flex items-center gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mark_email_read</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">The Closer</span>
+            <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cold email writer + send bot</span>
+          </div>
+        </header>
+
+        <!-- Dry-Run / Live Notice -->
+        <div id="sidebar-dryrun-notice" class="p-gutter-md rounded-md bg-success-container border border-success/40 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">verified_user</span>
+          <p class="font-body text-body-md text-on-success-container text-pretty" data-design-text-token="body-md">
+            Dry run is on — email actions are simulated.
+          </p>
+        </div>
+
+        <div id="sidebar-live-notice" hidden class="p-gutter-md rounded-md bg-warning-container border border-warning/40 flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-warning shrink-0" aria-hidden="true">warning</span>
+          <p class="font-body text-body-md text-on-warning-container text-pretty" data-design-text-token="body-md">
+            Live mode is on — confirmed sends deliver to recipients.
+          </p>
+        </div>
+
+        <!-- Settings Section -->
+        <section class="flex flex-col gap-gutter-sm">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Settings</h2>
+          <div class="p-gutter-md rounded-md bg-surface-card border border-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dry run</span>
+              <button id="toggle-dryrun-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm border border-success/40 cursor-pointer transition-colors duration-state-change" data-design-text-token="mono-sm">
+                True
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Send mode</span>
+              <span id="sidebar-send-mode" class="px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">Draft</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Max contacts / run</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">10</span>
+            </div>
+
+            <div class="pt-gutter-xs border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Contact input file</span>
+              <span class="font-mono text-mono-sm text-on-surface break-all" data-design-text-token="mono-sm">data/outreach_targets.csv</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Outreach log</span>
+              <span class="font-mono text-mono-sm text-on-surface break-all" data-design-text-token="mono-sm">logs/outreach_history.jsonl</span>
+            </div>
+          </div>
+
+          <button id="reload-contacts-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-card text-on-surface border border-outline-variant rounded hover:bg-surface-elevated transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">refresh</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reload contacts</span>
+          </button>
+        </section>
+
+        <!-- Batch Progress Section -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Batch progress</h2>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">3 / 10</span>
+          </div>
+
+          <div class="p-gutter-md rounded-md bg-surface-card border border-outline-variant flex flex-col gap-gutter-md">
+            <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+              <div class="h-full w-1/3 rounded-full bg-primary"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="p-gutter-sm rounded bg-surface-panel border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Eligible</span>
+                <span class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">6</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-panel border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Completed</span>
+                <span class="font-mono text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">2</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-panel border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Suppressed</span>
+                <span class="font-mono text-title-md text-error tabular-nums" data-design-text-token="title-md">1</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-surface-panel border border-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Over-cap</span>
+                <span class="font-mono text-title-md text-warning tabular-nums" data-design-text-token="title-md">1</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="pt-gutter-md border-t border-outline-variant">
+        <p class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Session safe · No auto-send</p>
+      </footer>
+    </aside>
+
+    <!-- Spacious Main Panel -->
+    <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg max-w-5xl">
+
+      <!-- Page Header + Scenario Preview Switcher -->
+      <header class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">The Closer</h1>
+            <span id="header-mode-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm border border-success/40" data-design-text-token="mono-sm">DRY RUN</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Generate personalized cold emails, review every message, then choose an action. Outcomes are recorded in your outreach log.
+          </p>
+        </div>
+
+        <!-- Quick State Inspector for Testing All 7 States -->
+        <div class="flex flex-wrap items-center gap-gutter-xs bg-surface-panel p-gutter-xs rounded-md border border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant px-gutter-sm" data-design-text-token="label-sm">View state:</span>
+          <button type="button" data-view-state="dry-run" class="state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-primary text-on-primary cursor-pointer" data-design-text-token="label-sm">Dry run</button>
+          <button type="button" data-view-state="live-mode" class="state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">Live mode</button>
+          <button type="button" data-view-state="no-eligible" class="state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">No eligible</button>
+          <button type="button" data-view-state="config-error" class="state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer" data-design-text-token="label-sm">File error</button>
+        </div>
+      </header>
+
+      <!-- State 6: Configuration / Contact-File Error Banner -->
+      <section id="error-state-panel" hidden class="p-gutter-lg rounded-md bg-error-container border border-error/40 flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-md text-error shrink-0" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-error-container" data-design-text-token="headline-md">Could not read contact file</h2>
+            <p class="font-body text-body-md text-on-error-container text-pretty" data-design-text-token="body-md">
+              We could not find or parse <span class="font-mono">data/outreach_targets.csv</span>. Check that the file exists in your workspace folder and includes columns for company, role, and recipient email, then reload contacts.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="setViewState(&#39;dry-run&#39;)" class="px-gutter-md py-gutter-sm rounded bg-surface-card text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-elevated cursor-pointer" data-design-text-token="label-lg">
+            Retry loading contacts
+          </button>
+        </div>
+      </section>
+
+      <!-- State 5: No Eligible Contacts Empty State -->
+      <section id="empty-state-panel" hidden class="p-gutter-xl rounded-md bg-surface-card border border-outline-variant flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-surface-elevated flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">inbox</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">No eligible contacts remaining</h2>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Every contact in this file is already completed, suppressed, or outside the 10-contact run cap. Update your contact list or increase the run limit to review more targets.
+          </p>
+        </div>
+        <button type="button" onclick="setViewState(&#39;dry-run&#39;)" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container cursor-pointer" data-design-text-token="label-lg">
+          Reload contacts
+        </button>
+      </section>
+
+      <!-- Active Review Workspace (Target Selector + Email Preview + Actions) -->
+      <div id="review-workspace" class="flex flex-col gap-gutter-lg">
+
+        <!-- Prominent Target Selector -->
+        <section class="flex flex-col gap-gutter-xs">
+          <label for="target-select" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+            Select outreach target
+          </label>
+          <select id="target-select" class="w-full px-gutter-md py-gutter-sm bg-surface-card text-on-surface border border-outline-variant rounded font-body text-body-lg focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none cursor-pointer">
+            <option value="0">#01 · Acme AI · VP of Engineering · priya@example.com (Eligible)</option>
+            <option value="1">#02 · Northstar Labs · Head of Product · marcus@example.com (Already Sent)</option>
+            <option value="2">#03 · OrbitCloud · CTO · elena@example.com (Suppressed)</option>
+            <option value="3">#04 · Veloce Systems · Engineering Director · devon@example.com (Over-cap)</option>
+          </select>
+        </section>
+
+        <!-- Large Email Preview Card (Visual Focus) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg bg-surface-card border border-outline-variant rounded-md flex flex-col gap-gutter-md">
+          <!-- Card Header: Company, Role, Word Count -->
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 id="preview-company-role" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Acme AI · VP of Engineering</h2>
+                <span id="preview-status-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" data-design-text-token="mono-sm">Eligible</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  Recipient: <span id="preview-recipient" class="font-mono text-mono-sm text-on-surface">priya@example.com</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container border border-success/40">
+              <span class="material-symbols-outlined text-label-sm text-success" aria-hidden="true">check_circle</span>
+              <span id="preview-word-count" class="font-mono text-mono-sm text-on-success-container tabular-nums" data-design-text-token="mono-sm">112 words · Under 150</span>
+            </div>
+          </header>
+
+          <!-- Subject Line -->
+          <div class="flex items-baseline gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+            <span class="font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Subject:</span>
+            <p id="preview-subject" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">
+              Quick note on Acme AI&#39;s inference latency
+            </p>
+          </div>
+
+          <!-- Full Plain-Text Email Body -->
+          <div class="p-gutter-md rounded bg-surface-panel border border-outline-variant max-h-72 overflow-y-auto">
+            <pre id="preview-body" class="font-body text-body-lg text-on-surface whitespace-pre-wrap leading-relaxed">Hi Priya,
+
+I saw Acme AI&#39;s recent engineering post on cutting token-streaming latency across multi-region clusters. The way your team handled fallback routing stood out.
+
+I am exploring senior engineering roles where I can help scale distributed inference pipelines and tighten developer ergonomics. In my last role, I led a runtime rewrite that reduced p99 tail latency by 38% across 14 regions.
+
+If you are open to it, I would love to share a brief note on what worked for us and learn what your infrastructure team is prioritizing this quarter.
+
+Best,
+Alex Rivera</pre>
+          </div>
+
+          <!-- Status Notice for Completed / Suppressed / Over-cap Contacts -->
+          <div id="contact-blocked-banner" hidden class="p-gutter-md rounded-md bg-surface-elevated border border-outline-variant flex items-start gap-gutter-sm">
+            <span id="contact-blocked-icon" class="material-symbols-outlined text-title-md text-warning shrink-0" aria-hidden="true">block</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="contact-blocked-title" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contact already completed</span>
+              <p id="contact-blocked-desc" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                This contact was already sent an email on 2026-12-11. Delivery actions are disabled to prevent duplicate outreach.
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Controls Area (Hidden for Suppressed / Completed / Over-cap) -->
+          <footer id="action-controls-footer" class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+            <!-- Required Send Confirmation Checkbox -->
+            <label id="send-confirm-row" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-panel border border-outline-variant cursor-pointer">
+              <input id="send-confirm-checkbox" type="checkbox" class="w-4 h-4 rounded bg-surface-card border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                I reviewed this exact message and confirm the send action.
+              </span>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- Draft Action (Primary Safe) -->
+                <button id="btn-create-draft" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded hover:bg-on-primary-container transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">drafts</span>
+                  <span id="btn-draft-label" class="font-label text-label-lg" data-design-text-token="label-lg">Simulate Gmail draft</span>
+                </button>
+
+                <!-- Send Action (Distinct Secondary/Caution, Disabled until confirmed in Live Mode) -->
+                <button id="btn-send-email" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-secondary-container text-on-secondary-container border border-secondary/40 rounded hover:bg-secondary hover:text-on-secondary disabled:opacity-45 disabled:cursor-not-allowed transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span id="btn-send-label" class="font-label text-label-lg" data-design-text-token="label-lg">Simulate send email</span>
+                </button>
+
+                <!-- Skip Action -->
+                <button id="btn-skip-contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-surface-panel text-on-surface-variant border border-outline-variant rounded hover:bg-surface-elevated hover:text-on-surface transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Skip contact</span>
+                </button>
+              </div>
+
+              <span id="dryrun-action-note" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">
+                Simulation only — nothing will be delivered
+              </span>
+            </div>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Recent Activity Table (State 7: generated, drafted, sent, skipped, failed) -->
+      <section class="bg-surface-card border border-outline-variant rounded-md overflow-hidden">
+        <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md bg-surface-panel">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">history</span>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent activity</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Outreach log · Metadata only</span>
+        </header>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-panel/50">
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Timestamp</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Recipient</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Company</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Subject</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Short error</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">13:08:12</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">priya@example.com</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface">Acme AI</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Quick note on Acme AI&#39;s inference latency</td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-elevated text-on-surface font-mono text-mono-sm">generated</span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">—</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">12:54:03</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">tara@example.com</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface">Loomis Cloud</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Scaling distributed traces at Loomis</td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">drafted</span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">—</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">12:41:19</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">marcus@example.com</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface">Northstar Labs</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Product engineering fit at Northstar</td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm">sent</span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">—</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">12:29:45</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">hana@example.com</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface">KiteWorks</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Frontend architecture at KiteWorks</td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm">skipped</span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">—</td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">12:15:08</td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">jonah@example.com</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface">Beacon Ops</td>
+                <td class="px-gutter-md py-gutter-sm text-on-surface-variant">Reliability engineering at Beacon</td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm">failed</span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-error">Gmail quota exceeded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var isDryRun = true;
+      var currentViewState = 'dry-run';
+
+      var contacts = [
+        {
+          companyRole: 'Acme AI · VP of Engineering',
+          recipient: 'priya@example.com',
+          status: 'Eligible',
+          wordCount: '112 words · Under 150',
+          subject: "Quick note on Acme AI's inference latency",
+          body: "Hi Priya,\n\nI saw Acme AI's recent engineering post on cutting token-streaming latency across multi-region clusters. The way your team handled fallback routing stood out.\n\nI am exploring senior engineering roles where I can help scale distributed inference pipelines and tighten developer ergonomics. In my last role, I led a runtime rewrite that reduced p99 tail latency by 38% across 14 regions.\n\nIf you are open to it, I would love to share a brief note on what worked for us and learn what your infrastructure team is prioritizing this quarter.\n\nBest,\nAlex Rivera",
+          blocked: null
+        },
+        {
+          companyRole: 'Northstar Labs · Head of Product',
+          recipient: 'marcus@example.com',
+          status: 'Already Sent',
+          wordCount: '98 words · Under 150',
+          subject: 'Product engineering fit at Northstar',
+          body: "Hi Marcus,\n\nFollowing Northstar Labs' latest release on collaborative workspaces—the latency improvements on live cursors are impressive.\n\nI would love to connect about your upcoming product engineering openings.\n\nBest,\nAlex Rivera",
+          blocked: {
+            icon: 'task_alt',
+            title: 'Contact already sent',
+            desc: 'This contact was already sent an email on 2026-12-11 at 12:41. Delivery actions are disabled to prevent duplicate outreach.'
+          }
+        },
+        {
+          companyRole: 'OrbitCloud · CTO',
+          recipient: 'elena@example.com',
+          status: 'Suppressed',
+          wordCount: '104 words · Under 150',
+          subject: 'Infrastructure observability at OrbitCloud',
+          body: "Hi Elena,\n\nI noticed OrbitCloud is expanding its observability pipeline.\n\nBest,\nAlex Rivera",
+          blocked: {
+            icon: 'block',
+            title: 'Suppressed contact',
+            desc: 'elena@example.com is on your suppression list. All draft and send actions are unavailable for this target.'
+          }
+        },
+        {
+          companyRole: 'Veloce Systems · Engineering Director',
+          recipient: 'devon@example.com',
+          status: 'Over-cap',
+          wordCount: '118 words · Under 150',
+          subject: 'Developer platform ergonomics at Veloce',
+          body: "Hi Devon,\n\nYour team's CLI tooling overhaul caught my attention this week.\n\nBest,\nAlex Rivera",
+          blocked: {
+            icon: 'speed',
+            title: 'Outside current run cap',
+            desc: 'This contact exceeds the maximum of 10 contacts per run. Increase the run limit in your configuration or start a new batch.'
+          }
+        }
+      ];
+
+      var targetSelect = document.getElementById('target-select');
+      var sendCheckbox = document.getElementById('send-confirm-checkbox');
+      var btnSend = document.getElementById('btn-send-email');
+
+      function updateModeUI() {
+        var dryBadge = document.getElementById('toggle-dryrun-btn');
+        var headerPill = document.getElementById('header-mode-pill');
+        var sendModeBadge = document.getElementById('sidebar-send-mode');
+        var sideDry = document.getElementById('sidebar-dryrun-notice');
+        var sideLive = document.getElementById('sidebar-live-notice');
+        var draftLabel = document.getElementById('btn-draft-label');
+        var sendLabel = document.getElementById('btn-send-label');
+        var actionNote = document.getElementById('dryrun-action-note');
+
+        if (isDryRun) {
+          dryBadge.textContent = 'True';
+          dryBadge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm border border-success/40 cursor-pointer';
+          headerPill.textContent = 'DRY RUN';
+          headerPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm border border-success/40';
+          sendModeBadge.textContent = 'Draft';
+          sideDry.hidden = false;
+          sideLive.hidden = true;
+          draftLabel.textContent = 'Simulate Gmail draft';
+          sendLabel.textContent = 'Simulate send email';
+          actionNote.textContent = 'Simulation only — nothing will be delivered';
+          actionNote.className = 'font-mono text-mono-sm text-success';
+          btnSend.disabled = false;
+        } else {
+          dryBadge.textContent = 'False';
+          dryBadge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm border border-warning/40 cursor-pointer';
+          headerPill.textContent = 'LIVE MODE';
+          headerPill.className = 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm border border-warning/40';
+          sendModeBadge.textContent = 'Send';
+          sideDry.hidden = true;
+          sideLive.hidden = false;
+          draftLabel.textContent = 'Create Gmail draft';
+          sendLabel.textContent = 'Send email';
+          actionNote.textContent = 'Live delivery — check confirmation box to enable Send';
+          actionNote.className = 'font-mono text-mono-sm text-warning';
+          btnSend.disabled = !sendCheckbox.checked;
+        }
+      }
+
+      function renderContact() {
+        var c = contacts[parseInt(targetSelect.value, 10)];
+        document.getElementById('preview-company-role').textContent = c.companyRole;
+        document.getElementById('preview-recipient').textContent = c.recipient;
+        document.getElementById('preview-status-badge').textContent = c.status;
+        document.getElementById('preview-word-count').textContent = c.wordCount;
+        document.getElementById('preview-subject').textContent = c.subject;
+        document.getElementById('preview-body').textContent = c.body;
+
+        var blockedBanner = document.getElementById('contact-blocked-banner');
+        var footer = document.getElementById('action-controls-footer');
+
+        if (c.blocked) {
+          blockedBanner.hidden = false;
+          footer.hidden = true;
+          document.getElementById('contact-blocked-icon').textContent = c.blocked.icon;
+          document.getElementById('contact-blocked-title').textContent = c.blocked.title;
+          document.getElementById('contact-blocked-desc').textContent = c.blocked.desc;
+        } else {
+          blockedBanner.hidden = true;
+          footer.hidden = false;
+        }
+      }
+
+      window.setViewState = function (state) {
+        currentViewState = state;
+        document.querySelectorAll('.state-pill').forEach(function (pill) {
+          if (pill.getAttribute('data-view-state') === state) {
+            pill.className = 'state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-primary text-on-primary cursor-pointer';
+          } else {
+            pill.className = 'state-pill px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-on-surface-variant hover:text-on-surface cursor-pointer';
+          }
+        });
+
+        var errPanel = document.getElementById('error-state-panel');
+        var emptyPanel = document.getElementById('empty-state-panel');
+        var workspace = document.getElementById('review-workspace');
+
+        errPanel.hidden = state !== 'config-error';
+        emptyPanel.hidden = state !== 'no-eligible';
+        workspace.hidden = (state === 'config-error' || state === 'no-eligible');
+
+        if (state === 'dry-run') {
+          isDryRun = true;
+          targetSelect.value = '0';
+          renderContact();
+          updateModeUI();
+        } else if (state === 'live-mode') {
+          isDryRun = false;
+          sendCheckbox.checked = false;
+          targetSelect.value = '0';
+          renderContact();
+          updateModeUI();
+        }
+      };
+
+      document.querySelectorAll('.state-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          window.setViewState(pill.getAttribute('data-view-state'));
+        });
+      });
+
+      document.getElementById('toggle-dryrun-btn').addEventListener('click', function () {
+        isDryRun = !isDryRun;
+        if (!isDryRun) sendCheckbox.checked = false;
+        updateModeUI();
+      });
+
+      targetSelect.addEventListener('change', renderContact);
+      sendCheckbox.addEventListener('change', updateModeUI);
+
+      renderContact();
+      updateModeUI();
+    })();
+  </script>
+
+
+</body></html>
